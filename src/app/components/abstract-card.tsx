@@ -20,8 +20,8 @@ type AbstractCardProps = {
 };
 
 export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
-  const authors = abstract.authors.map(author => author.name).join(', ');
-  const affiliations = [...new Set(abstract.authors.map(a => a.affiliation))].join(', ');
+  const authors = abstract.authors[0]?.name || '';
+  const affiliations = abstract.authors[0]?.affiliation || '';
   const isVirtual = abstract.presentationType !== 'Oral' && abstract.presentationType !== 'Poster' && abstract.presentationType !== 'Póster';
   const PresentationIcon = isVirtual ? Laptop : Users;
 
