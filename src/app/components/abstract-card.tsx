@@ -77,5 +77,3 @@ export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
     </Card>
   );
 }
-
-    
