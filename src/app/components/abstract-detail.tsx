@@ -23,8 +23,8 @@ export function AbstractDetail({ abstract, isOpen, onClose }: AbstractDetailProp
   if (!abstract) {
     return null;
   }
-
-  const PresentationIcon = abstract.presentationType === 'Virtual' ? Laptop : Users;
+  const isVirtual = abstract.presentationType !== 'Oral' && abstract.presentationType !== 'Poster' && abstract.presentationType !== 'Póster';
+  const PresentationIcon = isVirtual ? Laptop : Users;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
@@ -61,18 +61,24 @@ export function AbstractDetail({ abstract, isOpen, onClose }: AbstractDetailProp
                     <PresentationIcon className="w-5 h-5 text-primary shrink-0" />
                     <span>{abstract.presentationType} Presentation</span>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <CalendarDays className="w-5 h-5 text-primary shrink-0" />
-                    <span>{new Date(abstract.date).toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-primary shrink-0" />
-                    <span>{abstract.time}</span>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-5 h-5 text-primary shrink-0" />
-                    <span>{abstract.room}</span>
-                  </div>
+                  { abstract.date && (
+                    <div className="flex items-center gap-2">
+                      <CalendarDays className="w-5 h-5 text-primary shrink-0" />
+                      <span>{abstract.date}</span>
+                    </div>
+                  )}
+                  { abstract.time && (
+                    <div className="flex items-center gap-2">
+                      <Clock className="w-5 h-5 text-primary shrink-0" />
+                      <span>{abstract.time}</span>
+                    </div>
+                  )}
+                  { abstract.room && (
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-5 h-5 text-primary shrink-0" />
+                      <span>{abstract.room}</span>
+                    </div>
+                  )}
                 </div>
               </div>
               {abstract.keywords.length > 0 && (
@@ -97,3 +103,5 @@ export function AbstractDetail({ abstract, isOpen, onClose }: AbstractDetailProp
     </Dialog>
   );
 }
+
+    

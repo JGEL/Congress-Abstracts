@@ -8,10 +8,12 @@ export interface Abstract {
   title: string;
   authors: Author[];
   keywords: string[];
-  presentationType: 'Virtual' | 'Presencial';
+  presentationType: 'Oral' | 'Póster' | 'Poster';
   date: string;
   time: string;
   room: string;
   sessionName: string;
   content: string;
 }
+
+    

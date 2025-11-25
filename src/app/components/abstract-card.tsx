@@ -11,7 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Building, CalendarDays, Clock, Laptop, MapPin, Tags, User, Users } from 'lucide-react';
+import { Building, CalendarDays, Laptop, MapPin, Tags, User, Users } from 'lucide-react';
 import React from 'react';
 
 type AbstractCardProps = {
@@ -22,7 +22,8 @@ type AbstractCardProps = {
 export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
   const authors = abstract.authors.map(author => author.name).join(', ');
   const affiliations = abstract.authors.map(a => a.affiliation).filter((v, i, a) => a.indexOf(v) === i).join(', ');
-  const PresentationIcon = abstract.presentationType === 'Virtual' ? Laptop : Users;
+  const isVirtual = abstract.presentationType !== 'Oral' && abstract.presentationType !== 'Poster' && abstract.presentationType !== 'Póster';
+  const PresentationIcon = isVirtual ? Laptop : Users;
 
   return (
     <Card className="flex flex-col h-full hover:shadow-accent/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
@@ -40,16 +41,20 @@ export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
       <CardContent className="flex-grow space-y-3">
         <div className="flex items-center gap-2 text-sm text-muted-foreground">
           <PresentationIcon className="w-4 h-4 shrink-0" />
-          <Badge variant={abstract.presentationType === 'Virtual' ? 'secondary' : 'outline'}>{abstract.presentationType}</Badge>
+          <Badge variant={isVirtual ? 'secondary' : 'outline'}>{abstract.presentationType}</Badge>
         </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <CalendarDays className="w-4 h-4 shrink-0" />
-          <span>{new Date(abstract.date).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })} at {abstract.time}</span>
-        </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <MapPin className="w-4 h-4 shrink-0" />
-          <span>{abstract.room}</span>
-        </div>
+        {abstract.date && abstract.time && (
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <CalendarDays className="w-4 h-4 shrink-0" />
+            <span>{abstract.date} at {abstract.time}</span>
+          </div>
+        )}
+        {abstract.room && (
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MapPin className="w-4 h-4 shrink-0" />
+            <span>{abstract.room}</span>
+            </div>
+        )}
         {abstract.keywords.length > 0 && (
           <div className="flex items-start gap-2 pt-2">
             <Tags className="w-4 h-4 mt-1 shrink-0 text-muted-foreground" />
@@ -72,3 +77,5 @@ export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
     </Card>
   );
 }
+
+    
