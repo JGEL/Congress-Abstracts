@@ -71,7 +71,7 @@ export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
       </CardContent>
       <CardFooter>
         <Button onClick={() => onViewDetail(abstract)} className="w-full" variant="outline">
-          View Details
+          Ver detalles
         </Button>
       </CardFooter>
     </Card>
