@@ -1,0 +1,120 @@
+{
+  "abstracts": [
+    {
+      "id": "cardio-001",
+      "title": "Novel Therapeutic Targets in Hypertrophic Cardiomyopathy",
+      "authors": [
+        { "name": "Dr. Evelyn Reed", "affiliation": "Johns Hopkins University School of Medicine" },
+        { "name": "Dr. Ben Carter", "affiliation": "Stanford University" }
+      ],
+      "keywords": ["Cardiology", "Genetics", "Myopathy", "Therapeutics"],
+      "presentationType": "Presencial",
+      "date": "2024-10-26T10:30:00Z",
+      "time": "10:30",
+      "room": "Hall A",
+      "sessionName": "Advances in Cardiovascular Medicine",
+      "content": "Hypertrophic cardiomyopathy (HCM) is a common genetic heart disease with significant morbidity. This study explores novel therapeutic targets identified through genome-wide association studies (GWAS). We focused on the role of non-coding RNAs in regulating myocardial fibrosis and hypertrophy. Our findings suggest that targeting microRNA-29a can ameliorate the HCM phenotype in mouse models, offering a promising new avenue for treatment."
+    },
+    {
+      "id": "onco-001",
+      "title": "Immunotherapy Resistance in Metastatic Melanoma: The Role of the Tumor Microenvironment",
+      "authors": [
+        { "name": "Dr. Samuel Jones", "affiliation": "MD Anderson Cancer Center" }
+      ],
+      "keywords": ["Oncology", "Immunotherapy", "Melanoma", "TME"],
+      "presentationType": "Virtual",
+      "date": "2024-10-26T11:00:00Z",
+      "time": "11:00",
+      "room": "Virtual Room 1",
+      "sessionName": "Next-Generation Cancer Therapies",
+      "content": "While immune checkpoint inhibitors have revolutionized melanoma treatment, a significant portion of patients develop resistance. We investigated the tumor microenvironment (TME) in resistant tumors using single-cell RNA sequencing. Our data reveal an upregulation of immunosuppressive myeloid-derived suppressor cells (MDSCs) and a distinct cytokine profile. Targeting these pathways may help overcome resistance and improve patient outcomes."
+    },
+    {
+      "id": "neuro-001",
+      "title": "Early Detection of Alzheimer's Disease Using Retinal Imaging and AI",
+      "authors": [
+        { "name": "Dr. Aisha Khan", "affiliation": "University College London" },
+        { "name": "Dr. Leo Martinez", "affiliation": "Massachusetts General Hospital" }
+      ],
+      "keywords": ["Neurology", "Alzheimer's", "AI", "Diagnostics", "Ophthalmology"],
+      "presentationType": "Presencial",
+      "date": "2024-10-27T09:00:00Z",
+      "time": "09:00",
+      "room": "Room 201",
+      "sessionName": "Neurodegenerative Disorders",
+      "content": "The retina is an extension of the central nervous system, offering a non-invasive window to the brain. We developed a deep learning model that analyzes optical coherence tomography (OCT) scans of the retina to detect early signs of Alzheimer's disease. The model achieved 88% accuracy in identifying patients with preclinical AD, based on changes in retinal layer thickness and vascular patterns, years before clinical symptoms manifest."
+    },
+    {
+      "id": "diab-001",
+      "title": "The Impact of Gut Microbiota on Glycemic Control in Type 2 Diabetes",
+      "authors": [
+        { "name": "Dr. Carlos Garcia", "affiliation": "Mayo Clinic" }
+      ],
+      "keywords": ["Endocrinology", "Diabetes", "Microbiome", "Metabolism"],
+      "presentationType": "Presencial",
+      "date": "2024-10-26T14:00:00Z",
+      "time": "14:00",
+      "room": "Hall B",
+      "sessionName": "Metabolic Disorders and Health",
+      "content": "The gut microbiome plays a crucial role in host metabolism. This longitudinal study followed 200 patients with type 2 diabetes (T2D) to assess the relationship between gut microbiota composition and glycemic control. We found that a lower diversity and a decreased abundance of butyrate-producing bacteria were strongly associated with higher HbA1c levels. Probiotic supplementation with specific strains is being investigated as a potential adjuvant therapy."
+    },
+    {
+      "id": "cardio-002",
+      "title": "Cardiovascular Complications in Patients with Type 2 Diabetes: A Meta-Analysis",
+      "authors": [
+        { "name": "Dr. Olivia Chen", "affiliation": "Cleveland Clinic" },
+        { "name": "Dr. David Smith", "affiliation": "Stanford University" }
+      ],
+      "keywords": ["Cardiology", "Diabetes", "Complications", "Meta-Analysis"],
+      "presentationType": "Virtual",
+      "date": "2024-10-28T13:00:00Z",
+      "time": "13:00",
+      "room": "Virtual Room 2",
+      "sessionName": "Intersection of Diabetes and Cardiology",
+      "content": "Patients with type 2 diabetes (T2D) have a significantly elevated risk of cardiovascular disease (CVD). This meta-analysis of 50 randomized controlled trials (n=150,000) evaluates the efficacy of SGLT2 inhibitors versus GLP-1 receptor agonists in reducing major adverse cardiovascular events (MACE). Our results indicate that while both drug classes provide significant cardiovascular benefits, SGLT2 inhibitors show a more pronounced effect on reducing hospitalizations for heart failure."
+    },
+    {
+      "id": "infect-001",
+      "title": "Development of a Universal Influenza Vaccine Candidate",
+      "authors": [
+        { "name": "Dr. Fatima Al-Jamil", "affiliation": "National Institutes of Health (NIH)" }
+      ],
+      "keywords": ["Infectious Disease", "Vaccinology", "Influenza", "Immunology"],
+      "presentationType": "Presencial",
+      "date": "2024-10-27T11:30:00Z",
+      "time": "11:30",
+      "room": "Auditorium",
+      "sessionName": "Innovations in Vaccine Development",
+      "content": "The need for annual reformulation of the influenza vaccine is a major public health challenge. We have engineered a novel vaccine candidate based on the conserved stalk domain of the hemagglutinin (HA) protein. In preclinical ferret models, this vaccine elicited broadly neutralizing antibodies that protected against multiple divergent influenza strains, including those with pandemic potential. Phase I human trials are planned for the upcoming year."
+    },
+    {
+      "id": "peds-001",
+      "title": "Long-Term Neurodevelopmental Outcomes of Premature Infants",
+      "authors": [
+        { "name": "Dr. Helena Schmidt", "affiliation": "Charité - Universitätsmedizin Berlin" }
+      ],
+      "keywords": ["Pediatrics", "Neonatology", "Neurodevelopment", "Prematurity"],
+      "presentationType": "Presencial",
+      "date": "2024-10-28T10:00:00Z",
+      "time": "10:00",
+      "room": "Room 305",
+      "sessionName": "Pediatric and Neonatal Care",
+      "content": "This 10-year follow-up study examines the neurodevelopmental and cognitive outcomes of a cohort of very-low-birth-weight (VLBW) infants. We assessed cognitive function, executive skills, and behavioral issues at age 10. Our findings highlight persistent challenges in executive function and an increased risk of ADHD, even in children with normal IQ scores. Early intervention programs targeting executive skills are recommended."
+    },
+    {
+      "id": "onco-002",
+      "title": "Liquid Biopsy for Monitoring Treatment Response in Lung Cancer",
+      "authors": [
+        { "name": "Dr. Kenji Tanaka", "affiliation": "University of Tokyo" },
+        { "name": "Dr. Emily White", "affiliation": "Memorial Sloan Kettering Cancer Center" }
+      ],
+      "keywords": ["Oncology", "Liquid Biopsy", "ctDNA", "Lung Cancer"],
+      "presentationType": "Virtual",
+      "date": "2024-10-26T15:00:00Z",
+      "time": "15:00",
+      "room": "Virtual Room 3",
+      "sessionName": "Next-Generation Cancer Therapies",
+      "content": "Monitoring treatment response in non-small cell lung cancer (NSCLC) is critical. We evaluated the utility of circulating tumor DNA (ctDNA) as a dynamic biomarker. Serial ctDNA measurements in patients undergoing targeted therapy showed that a rapid decline in ctDNA levels post-treatment initiation strongly correlated with progression-free survival. This approach, known as liquid biopsy, offers a less invasive alternative to tissue biopsies for real-time monitoring."
+    }
+  ]
+}
