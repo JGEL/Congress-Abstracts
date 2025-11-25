@@ -8,7 +8,7 @@ export interface Abstract {
   title: string;
   authors: Author[];
   keywords: string[];
-  presentationType: 'Oral' | 'Póster' | 'Poster';
+  presentationType: string;
   date: string;
   time: string;
   room: string;
