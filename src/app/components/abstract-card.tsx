@@ -21,7 +21,7 @@ type AbstractCardProps = {
 
 export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
   const authors = abstract.authors.map(author => author.name).join(', ');
-  const affiliations = abstract.authors.map(a => a.affiliation).filter((v, i, a) => a.indexOf(v) === i).join(', ');
+  const affiliations = [...new Set(abstract.authors.map(a => a.affiliation))].join(', ');
   const isVirtual = abstract.presentationType !== 'Oral' && abstract.presentationType !== 'Poster' && abstract.presentationType !== 'Póster';
   const PresentationIcon = isVirtual ? Laptop : Users;
 
@@ -55,7 +55,7 @@ export function AbstractCard({ abstract, onViewDetail }: AbstractCardProps) {
             <span>{abstract.room}</span>
             </div>
         )}
-        {abstract.keywords.length > 0 && (
+        {abstract.keywords && abstract.keywords.length > 0 && (
           <div className="flex items-start gap-2 pt-2">
             <Tags className="w-4 h-4 mt-1 shrink-0 text-muted-foreground" />
             <div className="flex flex-wrap gap-1">
