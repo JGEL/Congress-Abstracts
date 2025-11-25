@@ -6,7 +6,6 @@ import { Search } from 'lucide-react';
 import React, { useState, useMemo, useEffect } from 'react';
 import { AbstractCard } from './abstract-card';
 import { AbstractDetail } from './abstract-detail';
-import { Recommendations } from './recommendations';
 
 const VIEWED_ABSTRACTS_KEY = 'viewedAbstracts';
 
@@ -89,7 +88,6 @@ export function AbstractList({ abstracts }: AbstractListProps) {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
-        <Recommendations allAbstracts={abstracts} onViewDetail={handleViewDetail} />
       </div>
 
       {filteredAbstracts.length > 0 ? (

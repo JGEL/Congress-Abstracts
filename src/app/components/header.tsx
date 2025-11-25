@@ -6,7 +6,7 @@ export function Header() {
       <div className="container mx-auto flex items-center gap-4">
         <AppLogo className="h-8 w-8 text-primary" />
         <h1 className="text-2xl font-bold font-headline tracking-tight text-foreground">
-          Congress Abstracts
+          Comunicaciones Congreso SEDEM 2024, Bilbao
         </h1>
       </div>
     </header>
