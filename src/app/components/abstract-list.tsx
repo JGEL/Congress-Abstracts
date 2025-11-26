@@ -6,6 +6,7 @@ import { Search } from 'lucide-react';
 import React, { useState, useMemo, useEffect } from 'react';
 import { AbstractCard } from './abstract-card';
 import { AbstractDetail } from './abstract-detail';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 const VIEWED_ABSTRACTS_KEY = 'viewedAbstracts';
 
@@ -27,6 +28,9 @@ type AbstractListProps = {
 
 export function AbstractList({ abstracts }: AbstractListProps) {
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedDay, setSelectedDay] = useState('');
+  const [selectedTime, setSelectedTime] = useState('');
+  const [selectedRoom, setSelectedRoom] = useState('');
   const [selectedAbstract, setSelectedAbstract] = useState<Abstract | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState(searchQuery);
@@ -41,13 +45,31 @@ export function AbstractList({ abstracts }: AbstractListProps) {
     };
   }, [searchQuery]);
 
+  const { uniqueDays, uniqueTimes, uniqueRooms } = useMemo(() => {
+    const days = new Set<string>();
+    const times = new Set<string>();
+    const rooms = new Set<string>();
+    abstracts.forEach(abstract => {
+      if (abstract.date) days.add(abstract.date);
+      if (abstract.time) times.add(abstract.time);
+      if (abstract.room) rooms.add(abstract.room);
+    });
+    return {
+      uniqueDays: Array.from(days).sort(),
+      uniqueTimes: Array.from(times).sort(),
+      uniqueRooms: Array.from(rooms).sort(),
+    };
+  }, [abstracts]);
+
   const filteredAbstracts = useMemo(() => {
     const lowercasedQuery = debouncedSearchQuery.toLowerCase();
-    if (!lowercasedQuery) {
-      return abstracts;
-    }
+    
     return abstracts.filter((abstract) => {
-      const isMatch =
+      const dayMatch = !selectedDay || abstract.date === selectedDay;
+      const timeMatch = !selectedTime || abstract.time === selectedTime;
+      const roomMatch = !selectedRoom || abstract.room === selectedRoom;
+
+      const searchMatch = !lowercasedQuery || (
         abstract.title.toLowerCase().includes(lowercasedQuery) ||
         abstract.sessionName.toLowerCase().includes(lowercasedQuery) ||
         abstract.authors.some(author =>
@@ -56,10 +78,12 @@ export function AbstractList({ abstracts }: AbstractListProps) {
         ) ||
         (abstract.keywords && abstract.keywords.some(keyword =>
           keyword.toLowerCase().includes(lowercasedQuery)
-        ));
-      return isMatch;
+        ))
+      );
+
+      return dayMatch && timeMatch && roomMatch && searchMatch;
     });
-  }, [abstracts, debouncedSearchQuery]);
+  }, [abstracts, debouncedSearchQuery, selectedDay, selectedTime, selectedRoom]);
 
   const handleViewDetail = (abstract: Abstract) => {
     setSelectedAbstract(abstract);
@@ -88,6 +112,35 @@ export function AbstractList({ abstracts }: AbstractListProps) {
             onChange={(e) => setSearchQuery(e.target.value)}
           />
         </div>
+        <div className="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+          <Select value={selectedDay} onValueChange={setSelectedDay}>
+            <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectValue placeholder="Filter by day" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">All Days</SelectItem>
+              {uniqueDays.map(day => <SelectItem key={day} value={day}>{day}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={selectedTime} onValueChange={setSelectedTime}>
+            <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectValue placeholder="Filter by time" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">All Times</SelectItem>
+              {uniqueTimes.map(time => <SelectItem key={time} value={time}>{time}</SelectItem>)}
+            </SelectContent>
+          </Select>
+          <Select value={selectedRoom} onValueChange={setSelectedRoom}>
+            <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectValue placeholder="Filter by room" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="">All Rooms</SelectItem>
+              {uniqueRooms.map(room => <SelectItem key={room} value={room}>{room}</SelectItem>)}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
 
       {filteredAbstracts.length > 0 ? (
@@ -104,7 +157,7 @@ export function AbstractList({ abstracts }: AbstractListProps) {
         <div className="text-center py-16">
           <h2 className="text-2xl font-headline font-semibold">No Results Found</h2>
           <p className="text-muted-foreground mt-2">
-            Try adjusting your search terms.
+            Try adjusting your search or filter terms.
           </p>
         </div>
       )}
