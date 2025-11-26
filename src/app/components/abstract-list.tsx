@@ -28,9 +28,9 @@ type AbstractListProps = {
 
 export function AbstractList({ abstracts }: AbstractListProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedDay, setSelectedDay] = useState('');
-  const [selectedTime, setSelectedTime] = useState('');
-  const [selectedRoom, setSelectedRoom] = useState('');
+  const [selectedDay, setSelectedDay] = useState('all');
+  const [selectedTime, setSelectedTime] = useState('all');
+  const [selectedRoom, setSelectedRoom] = useState('all');
   const [selectedAbstract, setSelectedAbstract] = useState<Abstract | null>(null);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [debouncedSearchQuery, setDebouncedSearchQuery] = useState(searchQuery);
@@ -65,9 +65,9 @@ export function AbstractList({ abstracts }: AbstractListProps) {
     const lowercasedQuery = debouncedSearchQuery.toLowerCase();
     
     return abstracts.filter((abstract) => {
-      const dayMatch = !selectedDay || abstract.date === selectedDay;
-      const timeMatch = !selectedTime || abstract.time === selectedTime;
-      const roomMatch = !selectedRoom || abstract.room === selectedRoom;
+      const dayMatch = selectedDay === 'all' || abstract.date === selectedDay;
+      const timeMatch = selectedTime === 'all' || abstract.time === selectedTime;
+      const roomMatch = selectedRoom === 'all' || abstract.room === selectedRoom;
 
       const searchMatch = !lowercasedQuery || (
         abstract.title.toLowerCase().includes(lowercasedQuery) ||
@@ -118,7 +118,7 @@ export function AbstractList({ abstracts }: AbstractListProps) {
               <SelectValue placeholder="Filter by day" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Days</SelectItem>
+              <SelectItem value="all">All Days</SelectItem>
               {uniqueDays.map(day => <SelectItem key={day} value={day}>{day}</SelectItem>)}
             </SelectContent>
           </Select>
@@ -127,7 +127,7 @@ export function AbstractList({ abstracts }: AbstractListProps) {
               <SelectValue placeholder="Filter by time" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Times</SelectItem>
+              <SelectItem value="all">All Times</SelectItem>
               {uniqueTimes.map(time => <SelectItem key={time} value={time}>{time}</SelectItem>)}
             </SelectContent>
           </Select>
@@ -136,7 +136,7 @@ export function AbstractList({ abstracts }: AbstractListProps) {
               <SelectValue placeholder="Filter by room" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="">All Rooms</SelectItem>
+              <SelectItem value="all">All Rooms</SelectItem>
               {uniqueRooms.map(room => <SelectItem key={room} value={room}>{room}</SelectItem>)}
             </SelectContent>
           </Select>
