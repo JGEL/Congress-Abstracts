@@ -54,9 +54,9 @@ export function AbstractList({ abstracts }: AbstractListProps) {
           author.name.toLowerCase().includes(lowercasedQuery) ||
           author.affiliation.toLowerCase().includes(lowercasedQuery)
         ) ||
-        abstract.keywords.some(keyword =>
+        (abstract.keywords && abstract.keywords.some(keyword =>
           keyword.toLowerCase().includes(lowercasedQuery)
-        );
+        ));
       return isMatch;
     });
   }, [abstracts, debouncedSearchQuery]);
@@ -91,7 +91,7 @@ export function AbstractList({ abstracts }: AbstractListProps) {
       </div>
 
       {filteredAbstracts.length > 0 ? (
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {filteredAbstracts.map((abstract) => (
             <AbstractCard
               key={abstract.id}

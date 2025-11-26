@@ -30,7 +30,7 @@ export function AbstractDetail({ abstract, isOpen, onClose }: AbstractDetailProp
     <Dialog open={isOpen} onOpenChange={onClose}>
       <DialogContent className="max-w-4xl h-[90vh] flex flex-col p-0">
           <DialogHeader className="p-6 pb-4 flex-shrink-0">
-            <DialogTitle className="font-headline text-2xl pr-10">{abstract.title}</DialogTitle>
+            <DialogTitle className="font-headline text-xl md:text-2xl pr-10">{abstract.title}</DialogTitle>
             <DialogDescription>
               Session: {abstract.sessionName}
             </DialogDescription>
@@ -90,7 +90,7 @@ export function AbstractDetail({ abstract, isOpen, onClose }: AbstractDetailProp
                           <h3 className="font-semibold text-lg font-headline mb-2">Keywords</h3>
                           <div className="flex flex-wrap gap-2">
                             {abstract.keywords.map((keyword) => (
-                              <Badge key={keyword} variant="secondary" className="text-base md:text-sm">
+                              <Badge key={keyword} variant="secondary" className="text-sm">
                                 {keyword}
                               </Badge>
                             ))}
